@@ -36,3 +36,9 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### MySQL data ###
+mysql_data/*.sock
+mysql_data/ib_logfile*
+mysql_data/ibdata*
+mysql_data/binlog.*

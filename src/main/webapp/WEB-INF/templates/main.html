@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="uk">
+<head>
+    <meta charset="UTF-8" />
+    <title>Task</title>
+    <link href="/css/main.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>Task list</h1>
+
+<!-- Select page size -->
+<form th:action="@{/tasks/main}" method="get">
+    <label for="page-size-id">Select page size:</label>
+    <select id="page-size-id" name="pageSize" onchange="this.form.submit()">
+        <option th:value="5" th:selected="${pageSize == 5}">5</option>
+        <option th:value="10" th:selected="${pageSize == 10}">10</option>
+        <option th:value="20" th:selected="${pageSize == 20}">20</option>
+    </select>
+</form>
+
+<!-- Task table -->
+<table class="task-table" id="task-table-id">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th colspan="2">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="task, iterStat : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.description}"></td>
+        <td th:text="${task.status}"></td>
+        <td>
+            <button type="button" onclick="updateTask(this)">Update</button>
+            <button type="button" onclick="deleteTask(this)">Delete</button>
+        </td>
+    </tr>
+    </tbody>
+</table><br>
+
+<!-- Pagination -->
+<form th:action="@{/tasks/main}" method="get">
+    <input type="hidden" name="pageSize" th:value="${pageSize}" />
+    <div>
+        <span th:each="buttonIndex : ${#numbers.sequence(1, totalPages)}">
+            <button type="submit" name="pageNumber"
+                    th:value="${buttonIndex - 1}"
+                    th:text="${buttonIndex}">
+            </button>
+        </span>
+    </div>
+</form>
+
+<hr>
+
+<!-- Create new task -->
+<h2>Create a new Task</h2>
+<form th:action="@{/tasks/create}" method="post" th:object="${taskInfo}">
+    <label for="description-id">Description:</label>
+    <input type="text" id="description-id" th:field="*{description}" required /><br><br>
+
+    <label for="status-id">Status:</label>
+    <select id="status-id" th:field="*{status}" required>
+        <option th:value="IN_PROGRESS">IN_PROGRESS</option>
+        <option th:value="DONE">DONE</option>
+        <option th:value="PAUSED">PAUSED</option>
+    </select><br><br>
+
+    <button type="submit">Save</button>
+</form>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
