@@ -1,5 +1,7 @@
 FROM tomcat:11.0-jdk21
 
+RUN apt-get update && apt-get install -y default-mysql-client && rm -rf /var/lib/apt/lists/*
+
 # Remove default Tomcat webapps
 RUN rm -rf /usr/local/tomcat/webapps/*
 

@@ -41,7 +41,6 @@ public class MyDataBaseConfig {
 
         dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
         dataSource.setUrl("jdbc:mysql://localhost:3306/todo");
-//        dataSource.setUrl("jdbc:mysql://mysql:3306/todo");
         dataSource.setUsername("root");
         dataSource.setPassword("1991");
 
